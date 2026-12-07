@@ -1,0 +1,50 @@
+# === Build artifacts, compiled binaries & Release staging ===
+*.exe
+*.dll
+*.pdb
+*.zip
+*.log
+/release-dist/
+/dist/
+
+# === Heavy local workspaces & third-party references ===
+/references/
+/exports/
+/assets/
+/standalone/
+
+# === Runtime media & large base64 bundles (distributed via GitHub Releases) ===
+*.mp3
+*.mp4
+*.wav
+*.webm
+native-launcher/poster.jpg
+desktop-pet/sprites/
+desktop-pet/voices/
+desktop-pet/shorekeeper_pet.ico
+**/puppet-bundle.js
+**/avatar-inline.js
+**/boot-audio-inline.js
+**/voice-capsules-inline.js
+**/chibi-pet-bundle.js
+
+# === Legacy prototypes & local-path authoring scripts ===
+antigravity-client-mod/client-inject.js
+antigravity-client-mod/sidecar.mjs
+scripts/build_chibi_pet_assets.py
+scripts/build_cutout_bundle.py
+scripts/build_voice_and_boot_mix.py
+scripts/cutout_and_rig.py
+scripts/master_bgm_and_bundles.py
+scripts/render_videos.mjs
+scripts/slice_puppet_joints.py
+scripts/verify_v2.mjs
+scripts/verify_v3.mjs
+
+# === OS / Editor ===
+.DS_Store
+Thumbs.db
+.vscode/
+__pycache__/
+*.pyc
+node_modules/

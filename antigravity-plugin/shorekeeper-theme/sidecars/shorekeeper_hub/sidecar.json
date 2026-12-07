@@ -1,0 +1,20 @@
+{
+  "command": "node",
+  "args": [
+    "server.mjs"
+  ],
+  "display_name": "黑海岸 · 守岸人",
+  "description": "鸣潮黑海岸守岸人 v4：18层拆关节2D木偶动态壁纸、真底层预烘焙液态毛玻璃、原生透明标题栏、AI共鸣联动与零白屏开场。",
+  "has_web_ui": true,
+  "restart_policy": "always",
+  "ui_config": {
+    "display_name": "黑海岸 · 守岸人",
+    "views": [
+      {
+        "entrypoint": "SIDECAR_UI_ENTRYPOINT_AUX_PANE",
+        "path": "/",
+        "title": "黑海岸 · 守岸人"
+      }
+    ]
+  }
+}

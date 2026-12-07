@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Antigravity × 黑海岸守岸人</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: #030610; user-select: none;
+      font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+    }
+    #drag-zone {
+      position: fixed; inset: 0 0 60px 0; z-index: 2; cursor: default;
+    }
+    #intro-video {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; display: block; background: #030610;
+    }
+    #skip-btn {
+      position: fixed; right: 24px; bottom: 20px; z-index: 5;
+      background: rgba(6, 12, 26, 0.58);
+      border: 1px solid rgba(126, 240, 255, 0.35);
+      color: rgba(226, 246, 255, 0.88);
+      padding: 7px 14px; border-radius: 999px;
+      font-size: 11px; letter-spacing: 0.16em;
+      cursor: pointer; backdrop-filter: blur(10px);
+      transition: all 0.2s ease;
+    }
+    #skip-btn:hover {
+      background: rgba(18, 42, 78, 0.8);
+      border-color: rgba(126, 240, 255, 0.78);
+      color: #fff;
+    }
+    #mute-btn {
+      position: fixed; left: 24px; bottom: 20px; z-index: 5;
+      background: rgba(6, 12, 26, 0.52);
+      border: 1px solid rgba(126, 240, 255, 0.24);
+      color: rgba(210, 238, 255, 0.78);
+      padding: 6px 12px; border-radius: 999px;
+      font-size: 11px; letter-spacing: 0.08em; cursor: pointer;
+    }
+    #voice-sub {
+      position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(8px);
+      z-index: 4; pointer-events: none; opacity: 0;
+      padding: 7px 18px; border-radius: 999px;
+      background: rgba(5, 11, 26, 0.72); border: 1px solid rgba(126, 240, 255, 0.36);
+      color: #eef9ff; font-size: 13px; letter-spacing: 0.14em;
+      text-shadow: 0 0 14px rgba(110, 231, 255, 0.65);
+      backdrop-filter: blur(10px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+    #voice-sub.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    #voice-sub b { color: #84eeff; font-weight: 500; margin-right: 7px; }
+  </style>
+</head>
+<body>
+  <video id="intro-video" src="./intro.mp4" poster="./poster.jpg" playsinline preload="auto"></video>
+  <div id="drag-zone"></div>
+  <div id="voice-sub"><b>✦ 守岸人</b>欢迎回家，漂泊者。</div>
+  <button id="mute-btn" type="button">♪ 语音开机音</button>
+  <button id="skip-btn" type="button">SKIP (ESC) ▸</button>
+
+  <script>
+    (() => {
+      const video = document.getElementById('intro-video');
+      const skipBtn = document.getElementById('skip-btn');
+      const muteBtn = document.getElementById('mute-btn');
+      const dragZone = document.getElementById('drag-zone');
+      const voiceSub = document.getElementById('voice-sub');
+
+      video.addEventListener('timeupdate', () => {
+        const t = video.currentTime || 0;
+        if (t >= 0.78 && t <= 4.45) voiceSub.classList.add('show');
+        else voiceSub.classList.remove('show');
+      });
+
+      const post = (msg) => {
+        try { window.chrome?.webview?.postMessage(msg); } catch {}
+      };
+
+      let readySent = false;
+      let launchSent = false;
+      let revealSent = false;
+
+      const sendReady = () => {
+        if (readySent) return;
+        readySent = true;
+        requestAnimationFrame(() => post('ready'));
+      };
+      const sendLaunch = () => {
+        if (launchSent) return;
+        launchSent = true;
+        post('launch');
+      };
+      const sendReveal = () => {
+        if (revealSent) return;
+        revealSent = true;
+        sendLaunch();
+        post('reveal');
+      };
+
+      // Allow dragging borderless splash window
+      dragZone.addEventListener('mousedown', (e) => {
+        if (e.button === 0) post('drag');
+      });
+
+      skipBtn.addEventListener('click', sendReveal);
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' || e.code === 'Space' || e.key === 'Enter') {
+          e.preventDefault();
+          sendReveal();
+        }
+      });
+
+      muteBtn.addEventListener('click', () => {
+        video.muted = !video.muted;
+        muteBtn.textContent = video.muted ? '✕ 已静音' : '♪ 音效开启';
+      });
+
+      video.addEventListener('loadeddata', sendReady);
+      video.addEventListener('playing', () => {
+        sendReady();
+        setTimeout(sendLaunch, 420);
+      });
+      video.addEventListener('ended', sendReveal);
+      video.addEventListener('error', () => {
+        sendReady();
+        setTimeout(sendLaunch, 250);
+        setTimeout(sendReveal, 2600);
+      });
+
+      // Attempt unmuted playback first (allowed in WebView2 without user gesture), fallback to muted if blocked
+      const startPlay = async () => {
+        try {
+          video.muted = false;
+          await video.play();
+        } catch {
+          video.muted = true;
+          muteBtn.textContent = '✕ 已静音';
+          try { await video.play(); } catch {}
+        }
+      };
+
+      startPlay();
+      // Safety guards so splash never hangs
+      setTimeout(sendReady, 350);
+      setTimeout(sendLaunch, 850);
+      setTimeout(sendReveal, 5400);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "shorekeeper-theme",
+  "displayName": "黑海岸 · 守岸人 (Shorekeeper)",
+  "version": "4.2.0",
+  "description": "Wuthering Waves Black Shores Shorekeeper theme for Google Antigravity: 18-layer articulated 2D cutout puppet live wallpaper, true .agy-shell Pre-Baked L-Glass, 5s soaring Shorekeeper voice boot anthem, 3-track zero-CSP BGM, 12 AI-reactive voices, Stellarealm top-layer pulse VFX, and interactive Mochi-Chibi Shorekeeper Companion Pet.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "切换为泰缇斯星环悬浮拆关节壁纸",
+    "切换黑海岸背景音乐或开启4分钟夜海伴读",
+    "重播守岸人「欢迎回家，漂泊者」开场动画"
+  ]
+}
